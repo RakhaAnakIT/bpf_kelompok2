@@ -15,7 +15,7 @@ use App\Http\Controllers\AuthController;
 Route::get('/marketpcr', [BerandaController::class, 'index'])->name('beranda');
 Route::get('barang/{id}', [BerandaController::class, 'show'])->name('beranda.show');
 
-// Halaman Kontak Kami (sementara masih kosong)
+// Halaman Kontak Kami
 Route::view('kontak', 'kontak')->name('kontak');
 
 Route::get('/', function () {
@@ -28,6 +28,10 @@ Route::middleware('guest')->group(function () {
     Route::post('daftar', [AuthController::class, 'register'])->name('register.store');
     Route::get('masuk', [AuthController::class, 'showLogin'])->name('login');
     Route::post('masuk', [AuthController::class, 'login'])->name('login.store');
+
+    // Masuk khusus admin
+    Route::get('admin/masuk', [AuthController::class, 'showLoginAdmin'])->name('admin.login');
+    Route::post('admin/masuk', [AuthController::class, 'loginAdmin'])->name('admin.login.store');
 });
 
 // Keluar (hanya untuk yang sudah login)

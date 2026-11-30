@@ -1,6 +1,6 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
-@section('title', 'Admin: Edit Barang - Marketplace Mahasiswa PCR')
+@section('title', 'Admin: Edit Barang - Admin MarketPCR')
 
 @section('content')
     <section class="py-16 lg:py-24">
@@ -11,7 +11,7 @@
                     <div class="flex flex-col space-y-1.5 p-6">
                         <div class="tracking-tight text-2xl font-bold text-foreground">Edit Barang (Admin)</div>
                         <p class="text-muted-foreground">
-                            Pemilik: {{ $dataPenjualPembeli->user->nama }} ({{ $dataPenjualPembeli->user->nim }}). Status barang tetap diatur otomatis oleh sistem.
+                            Pemilik: {{ $dataPenjualPembeli->user->nama }} ({{ $dataPenjualPembeli->user->nim }})
                         </p>
                     </div>
 

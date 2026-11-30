@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends(auth()->user()->role == 'admin' ? 'layouts.admin' : 'layouts.app')
 
 @section('title', 'Edit Profil - Marketplace Mahasiswa PCR')
 

@@ -2470,3 +2470,114 @@
     margin-right: 2rem;
   }
 }
+
+/* ===== Tambahan: Panel Admin (layout sidebar) ===== */
+.admin-latar {
+  background-color: #faf9f7;
+}
+.admin-sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  border-right: 1px solid #e5e7eb;
+  transition: transform 0.2s ease;
+}
+.admin-sidebar-kepala {
+  padding: 24px;
+}
+.admin-sidebar-kaki {
+  padding: 0 16px 24px;
+}
+.admin-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 16px;
+}
+.admin-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 0.5rem;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+.admin-menu:hover {
+  background-color: #f3f4f6;
+  color: #111827;
+}
+.admin-menu-aktif {
+  background-color: #ffedd5;
+  color: #9a3412;
+}
+.admin-menu-keluar:hover {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+.admin-isi {
+  margin-left: 250px;
+  min-height: 100vh;
+}
+.admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 24px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid #e5e7eb;
+  backdrop-filter: blur(8px);
+}
+.admin-btn-menu {
+  display: none;
+  padding: 8px;
+  border: none;
+  background: none;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+.admin-tirai {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .admin-sidebar {
+    transform: translateX(-100%);
+  }
+  .admin-sidebar.terbuka {
+    transform: translateX(0);
+  }
+  .admin-isi {
+    margin-left: 0;
+  }
+  .admin-btn-menu {
+    display: inline-flex;
+  }
+  .admin-tirai.terbuka {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+}
+@media (min-width: 40rem) {
+  .sm\:block {
+    display: block;
+  }
+}

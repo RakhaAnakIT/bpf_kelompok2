@@ -72,12 +72,13 @@ class AuthController extends Controller
                 return back()->withErrors(['nim' => 'Akun ini sudah dihapus.'])->onlyInput('nim');
             }
 
-            $pesan = 'Selamat datang, ' . Auth::user()->nama . '!';
-
-            // Admin ke Panel Admin
+            // Halaman ini khusus pengguna. Akun admin dianggap gagal (admin masuk lewat /admin/masuk)
             if (Auth::user()->role == 'admin') {
-                return redirect()->route('admin.dashboard')->with('success', $pesan);
+                Auth::logout();
+                return back()->withErrors(['nim' => 'NIM atau password salah.'])->onlyInput('nim');
             }
+
+            $pesan = 'Selamat datang, ' . Auth::user()->nama . '!';
 
             // Arahkan sesuai role
             if (Auth::user()->role == 'penjual_pembeli') {
@@ -96,17 +97,58 @@ class AuthController extends Controller
 
     public function logout(Request $request)
     {
+        
+        $admin = Auth::user()->role == 'admin';
+
         Auth::logout();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
+        if ($admin) {
+            return redirect()->route('admin.login')->with('success', 'Anda berhasil keluar.');
+        }
+
         return redirect()->route('login')->with('success', 'Anda berhasil keluar.');
     }
 
     /**
-     * Rapikan No WhatsApp ke format 62xxxx (untuk link wa.me).
-     * Contoh: 0812-3456-789 -> 628123456789
+     * Tampilkan form Masuk khusus admin.
+     */
+    public function showLoginAdmin()
+    {
+        return view('auth.login-admin');
+    }
+
+    /**
+     * Proses Masuk khusus admin. Akun selain admin dianggap gagal.
+     */
+    public function loginAdmin(Request $request)
+    {
+        $request->validate([
+            'nim'      => 'required',
+            'password' => 'required',
+        ]);
+
+        $credentials['nim']      = $request->nim;
+        $credentials['password'] = $request->password;
+
+        if (Auth::attempt($credentials)) {
+            if (Auth::user()->role != 'admin') {
+                Auth::logout();
+                return back()->withErrors(['nim' => 'NIM atau password salah.'])->onlyInput('nim');
+            }
+
+            $request->session()->regenerate();
+
+            return redirect()->route('admin.dashboard')->with('success', 'Selamat datang, ' . Auth::user()->nama . '!');
+        }
+
+        return back()->withErrors(['nim' => 'NIM atau password salah.'])->onlyInput('nim');
+    }
+
+    /**
+     * Rapikan No WhatsApp ke format 62xxxx
      */
     private function rapikanNoHp($noHp)
     {

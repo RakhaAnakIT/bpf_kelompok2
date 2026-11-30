@@ -1,4 +1,5 @@
-@extends('layouts.app')
+{{-- Admin memakai layout panel admin, pengguna memakai layout toko --}}
+@extends(auth()->user()->role == 'admin' ? 'layouts.admin' : 'layouts.app')
 
 @section('title', 'Profil Saya - Marketplace Mahasiswa PCR')
 

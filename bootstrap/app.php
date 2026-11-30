@@ -15,6 +15,16 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => \App\Http\Middleware\CekRole::class,
         ]);
 
+        // Guest yang membuka halaman admin diarahkan ke login admin, selain itu ke login pengguna
+        $middleware->redirectGuestsTo(function ($request) {
+            return $request->is('admin*') ? route('admin.login') : route('login');
+        });
+
+        // User yang sudah login lalu membuka halaman Masuk/Daftar: admin ke panel, lainnya ke Beranda
+        $middleware->redirectUsersTo(function ($request) {
+            return $request->user()->role == 'admin' ? route('admin.dashboard') : '/';
+        });
+
         // Cek akun diblokir di setiap halaman
         $middleware->web(append: [
             \App\Http\Middleware\PastikanAkunAktif::class,

@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Ringkasan Marketplace - Admin MarketPCR')
 
@@ -8,12 +8,6 @@
             <span class="text-xs font-semibold px-2 py-1 rounded-full status-menunggu">Panel Admin</span>
             <h1 class="text-3xl font-bold text-foreground mt-2">Ringkasan Marketplace</h1>
             <p class="text-muted-foreground mt-2">Pantau semua yang terjadi di MarketPCR.</p>
-        </div>
-        <div class="flex gap-2 mb-8 overflow-x-auto">
-            <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors shadow h-9 rounded-md px-4 bg-primary text-primary-foreground">Ringkasan</a>
-            <a href="{{ route('admin.pengguna') }}" class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors shadow h-9 rounded-md px-4 border border-input bg-background hover:bg-accent">Pengguna</a>
-            <a href="{{ route('admin.barang') }}" class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors shadow h-9 rounded-md px-4 border border-input bg-background hover:bg-accent">Barang</a>
-            <a href="{{ route('admin.pesanan') }}" class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors shadow h-9 rounded-md px-4 border border-input bg-background hover:bg-accent">Pesanan</a>
         </div>
 
         @if (session('success'))
@@ -66,7 +60,7 @@
                     <div class="text-sm text-muted-foreground">{{ $item->pembeli->nama }} &rarr; {{ $item->penjual->nama }} &bull; jadwal {{ $item->waktu_ketemu->format('d M Y, H:i') }}</div>
                 </a>
             @empty
-                <p class="text-sm text-muted-foreground">Tidak ada pesanan macet. 👍</p>
+                <p class="text-sm text-muted-foreground">Saat ini belum ada pesanan yang macet/tertahan</p>
             @endforelse
         </div>
 
