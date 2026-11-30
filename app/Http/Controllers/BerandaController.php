@@ -28,6 +28,9 @@ class BerandaController extends Controller
                 ->whereIn('role', ['penjual', 'penjual_pembeli']); // pemilik yang sudah ganti role jadi Pembeli disembunyikan
         });
 
+        // Barang yang sudah terjual tidak ditampilkan di katalog
+        $query->where('status', '!=', 'terjual');
+
         if ($request->q) {
             $query->where('nama_barang', 'like', '%' . $request->q . '%');
         }

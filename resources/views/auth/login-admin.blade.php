@@ -14,7 +14,8 @@
             <div class="max-w-md mx-auto">
                 <div class="text-center mb-6">
                     <div class="text-3xl tracking-tight text-gray-900">MARKET<span class="text-primary">PCR</span></div>
-                    <span class="inline-block mt-2 text-xs font-semibold px-2 py-1 rounded-full status-menunggu">Panel Admin</span>
+                    <span class="inline-block mt-2 text-xs font-semibold px-2 py-1 rounded-full status-menunggu">Panel
+                        Admin</span>
                 </div>
 
                 <div class="rounded-xl border bg-card text-card-foreground shadow">
@@ -33,8 +34,9 @@
 
                             <div class="space-y-2">
                                 <label for="nim" class="text-sm font-medium text-foreground">NIM Admin</label>
-                                <input type="text" id="nim" name="nim" class="flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-background border-border" placeholder="Masukkan NIM admin"
-                                    value="{{ old('nim') }}" required>
+                                <input type="text" id="nim" name="nim"
+                                    class="flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-background border-border"
+                                    placeholder="Masukkan NIM admin" value="{{ old('nim') }}" required>
                                 @error('nim')
                                     <p class="text-sm text-destructive">{{ $message }}</p>
                                 @enderror
@@ -42,10 +44,14 @@
 
                             <div class="space-y-2">
                                 <label for="password" class="text-sm font-medium text-foreground">Password</label>
-                                <input type="password" id="password" name="password" class="flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-background border-border" placeholder="Masukkan password" required>
+                                <input type="password" id="password" name="password"
+                                    class="flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-background border-border"
+                                    placeholder="Masukkan password" required>
                             </div>
 
-                            <button type="submit" class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 shadow h-10 rounded-md px-8 w-full bg-primary text-primary-foreground hover:bg-primary/90">Masuk ke Panel Admin</button>
+                            <button type="submit"
+                                class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 shadow h-10 rounded-md px-8 w-full bg-primary text-primary-foreground hover:bg-primary/90">Masuk
+                                ke Panel Admin</button>
                         </form>
                     </div>
                 </div>

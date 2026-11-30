@@ -2581,3 +2581,7 @@
     display: block;
   }
 }
+
+.mt-12 {
+  margin-top: 3rem;
+}
