@@ -2800,3 +2800,69 @@
     display: none;
   }
 }
+
+/* ===== Tambahan: Halaman Kontak Kami (bubble chat admin) ===== */
+.kontak-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+.bubble-admin {
+  flex: 0 1 100%;
+  max-width: 460px;
+  background-color: #fff;
+  border: 1px solid #e5e7eb;
+  /* 3 sudut membulat, sudut kiri bawah tajam = ekor bubble chat */
+  border-radius: 28px 28px 28px 6px;
+  padding: 28px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.bubble-admin:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(245, 158, 11, 0.18);
+}
+.bubble-inisial {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: #ffedd5;
+  color: #c2410c;
+  font-size: 18px;
+  font-weight: 700;
+}
+.bubble-label {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  background-color: #fef3c7;
+  color: #92400e;
+  font-size: 12px;
+  font-weight: 600;
+}
+.bubble-garis {
+  height: 1px;
+  margin: 20px 0;
+  background-color: #f3f4f6;
+}
+.bubble-teks {
+  overflow-wrap: anywhere;
+}
+/* Tablet: 2 bubble per baris (bubble ke-3 otomatis di tengah bawah) */
+@media (min-width: 640px) {
+  .bubble-admin {
+    flex-basis: calc(50% - 12px);
+  }
+}
+/* Laptop: 3 bubble berjajar */
+@media (min-width: 1024px) {
+  .bubble-admin {
+    flex-basis: calc(33.333% - 16px);
+  }
+}
