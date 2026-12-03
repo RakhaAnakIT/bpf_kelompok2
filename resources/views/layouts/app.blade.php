@@ -89,7 +89,7 @@
                         @endauth
                     </nav>
                 </div>
-                <div class="hidden lg:flex flex-1 max-w-md mx-4 xl:mx-8">
+                <div class="hidden xl:flex flex-1 max-w-md mx-4 xl:mx-8">
                     <form class="relative w-full" action="{{ $cari }}" method="GET">
                         <input type="search" name="q" placeholder="Cari barang..."
                             class="w-full pl-10 pr-4 py-2 text-sm border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent transition-all"
@@ -104,7 +104,7 @@
                     </form>
                 </div>
                 <div class="flex items-center space-x-2 sm:space-x-4">
-                    <button class="lg:hidden p-2 rounded-full hover:bg-gray-100 transition-colors" aria-label="Search"
+                    <button class="xl:hidden p-2 rounded-full hover:bg-gray-100 transition-colors" aria-label="Search"
                         id="btn-search">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -162,7 +162,7 @@
                     </div>
                 </div>
             </div>
-            <div class="lg:hidden mt-4 animate-in slide-in-from-top duration-200 hidden" id="mobile-search">
+            <div class="xl:hidden mt-4 animate-in slide-in-from-top duration-200 hidden" id="mobile-search">
                 <form class="relative" action="{{ $cari }}" method="GET">
                     <input name="q" placeholder="Cari barang..."
                         class="w-full pl-10 pr-4 py-3 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent"

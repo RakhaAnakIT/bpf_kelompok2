@@ -2585,3 +2585,218 @@
 .mt-12 {
   margin-top: 3rem;
 }
+
+/* ===== Tambahan: Panel filter katalog (kiri, seperti FB Marketplace) ===== */
+/* Judul katalog: lebar penuh & di tengah halaman */
+.katalog-hero {
+  max-width: 56rem;
+  margin-bottom: 2.5rem;
+}
+/* Baris tombol Filter (HP) + keterangan filter */
+.katalog-alat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.info-filter {
+  flex: 1 1 260px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+/* Grid barang: jumlah kolom otomatis menyesuaikan lebar layar */
+.katalog-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+/* HP: 2 kolom seperti FB Marketplace */
+@media (max-width: 539px) {
+  .katalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .katalog-grid .p-4 {
+    padding: 10px;
+  }
+  .katalog-grid h2 {
+    font-size: 14px;
+  }
+  .katalog-grid .text-lg {
+    font-size: 15px;
+  }
+}
+.panel-filter {
+  background-color: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 20px;
+}
+.filter-judul {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b7280;
+  margin-bottom: 8px;
+}
+.filter-daftar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.filter-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 0.5rem;
+  font-size: 14px;
+  color: #374151;
+}
+.filter-link:hover {
+  background-color: #f3f4f6;
+  color: #111827;
+}
+.filter-aktif {
+  background-color: #ffedd5;
+  color: #9a3412;
+  font-weight: 600;
+}
+.titik-pilihan {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  border: 2px solid #d1d5db;
+  flex-shrink: 0;
+}
+.filter-aktif .titik-pilihan {
+  border: 4px solid #f59e0b;
+}
+.tombol-reset-filter {
+  display: block;
+  margin-top: 20px;
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+.tombol-reset-filter:hover {
+  background-color: #f3f4f6;
+}
+.tombol-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 9999px;
+  background-color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.tombol-tutup-filter {
+  display: none;
+  border: none;
+  background: none;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.tirai-filter {
+  display: none;
+}
+
+/* HP & tablet: panel filter menjadi laci yang dibuka dari tombol "Filter" */
+@media (max-width: 1023px) {
+  .panel-filter {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 60;
+    width: 280px;
+    overflow-y: auto;
+    border-radius: 0;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+  }
+  .panel-filter.terbuka {
+    transform: translateX(0);
+  }
+  .tombol-tutup-filter {
+    display: inline-block;
+  }
+  .tirai-filter.terbuka {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Laptop: panel filter di kiri, isi katalog di kanan */
+@media (min-width: 1024px) {
+  .katalog-hero {
+    margin-bottom: 3rem;
+  }
+  .katalog-alat {
+    margin-bottom: 0;
+  }
+  .katalog-alat .info-filter {
+    margin-bottom: 24px;
+  }
+  .katalog-wrap {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+  .panel-filter {
+    position: sticky;
+    top: 100px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+  }
+  .tombol-filter {
+    display: none;
+  }
+}
+@media (min-width: 1280px) {
+  .katalog-wrap {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 48px;
+  }
+}
+
+/* ===== Tambahan: Header di layar 1024px - 1279px (laptop kecil / jendela VS Code) =====
+   Kotak cari diganti ikon kaca pembesar supaya menu tidak berdesakan */
+#site-header nav a {
+  white-space: nowrap;
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #site-header .lg\:space-x-12 > :not(:last-child) {
+    margin-inline-end: 1.25rem;
+  }
+  #site-header nav a {
+    padding-left: 0.625rem;
+    padding-right: 0.625rem;
+  }
+}
+@media (min-width: 80rem) {
+  .xl\:flex {
+    display: flex;
+  }
+  .xl\:hidden {
+    display: none;
+  }
+}

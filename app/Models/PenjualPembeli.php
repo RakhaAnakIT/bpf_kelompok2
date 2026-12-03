@@ -24,4 +24,12 @@ class PenjualPembeli extends Model
     {
         return $this->belongsTo(User::class, 'user_id', 'id');
     }
+
+    /**
+     * Daftar kategori barang (dipakai di filter katalog).
+     */
+    public static function daftarKategori()
+    {
+        return ['Buku', 'Modul', 'Alat Tulis', 'Kalkulator', 'Perlengkapan Lab', 'Perabotan Kos', 'Laptop'];
+    }
 }

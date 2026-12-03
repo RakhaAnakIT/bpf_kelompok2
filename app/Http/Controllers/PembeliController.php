@@ -29,6 +29,24 @@ class PembeliController extends Controller
             $query->where('nama_barang', 'like', '%' . $request->q . '%');
         }
 
+        // Filter kategori (hanya nilai yang ada di daftar kategori)
+        $kategori = in_array($request->kategori, PenjualPembeli::daftarKategori()) ? $request->kategori : null;
+        if ($kategori) {
+            $query->where('kategori_barang', $kategori);
+        }
+
+        // Urutkan: terbaru (bawaan), termurah, atau termahal
+        $urut = in_array($request->urut, ['termurah', 'termahal']) ? $request->urut : 'terbaru';
+        if ($urut == 'termurah') {
+            $query->reorder('harga', 'asc');
+        } elseif ($urut == 'termahal') {
+            $query->reorder('harga', 'desc');
+        }
+
+        $data['daftarKategori'] = PenjualPembeli::daftarKategori();
+        $data['kategori']       = $kategori;
+        $data['urut']           = $urut;
+
         $data['dataBarang'] = $query->get();
         return view('Pembeli.index', $data);
     }
