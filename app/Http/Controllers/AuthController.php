@@ -125,26 +125,23 @@ class AuthController extends Controller
      */
     public function loginAdmin(Request $request)
     {
+        // Admin tidak punya NIM, jadi cukup masuk dengan password
         $request->validate([
-            'nim'      => 'required',
             'password' => 'required',
         ]);
 
-        $credentials['nim']      = $request->nim;
-        $credentials['password'] = $request->password;
+        $daftarAdmin = User::where('role', 'admin')->get();
 
-        if (Auth::attempt($credentials)) {
-            if (Auth::user()->role != 'admin') {
-                Auth::logout();
-                return back()->withErrors(['nim' => 'NIM atau password salah.'])->onlyInput('nim');
+        foreach ($daftarAdmin as $admin) {
+            if (Hash::check($request->password, $admin->password)) {
+                Auth::login($admin);
+                $request->session()->regenerate();
+
+                return redirect()->route('admin.dashboard')->with('success', 'Selamat datang, ' . $admin->nama . '!');
             }
-
-            $request->session()->regenerate();
-
-            return redirect()->route('admin.dashboard')->with('success', 'Selamat datang, ' . Auth::user()->nama . '!');
         }
 
-        return back()->withErrors(['nim' => 'NIM atau password salah.'])->onlyInput('nim');
+        return back()->withErrors(['password' => 'Password salah.']);
     }
 
     /**

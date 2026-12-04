@@ -10,12 +10,11 @@ class AdminSeeder extends Seeder
 {
     public function run(): void
     {
-        $admin = User::where('nim', 'admin')->first();
+        $admin = User::where('role', 'admin')->first();
 
         if (!$admin) {
-            $data['nama']     = 'Admin MarketPCR';
-            $data['nim']      = 'admin';
-            $data['prodi']    = 'Pengelola MarketPCR';
+            // Admin tidak punya NIM dan prodi, cukup nama dan password
+            $data['nama']     = 'Rakha Dimas Daniel';
             $data['role']     = 'admin';
             $data['password'] = Hash::make('admin12345');
 

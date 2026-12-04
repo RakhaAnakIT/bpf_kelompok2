@@ -33,20 +33,13 @@
                             @csrf
 
                             <div class="space-y-2">
-                                <label for="nim" class="text-sm font-medium text-foreground">NIM Admin</label>
-                                <input type="text" id="nim" name="nim"
-                                    class="flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-background border-border"
-                                    placeholder="Masukkan NIM admin" value="{{ old('nim') }}" required>
-                                @error('nim')
-                                    <p class="text-sm text-destructive">{{ $message }}</p>
-                                @enderror
-                            </div>
-
-                            <div class="space-y-2">
                                 <label for="password" class="text-sm font-medium text-foreground">Password</label>
                                 <input type="password" id="password" name="password"
                                     class="flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-background border-border"
-                                    placeholder="Masukkan password" required>
+                                    placeholder="Masukkan password admin" required autofocus>
+                                @error('password')
+                                    <p class="text-sm text-destructive">{{ $message }}</p>
+                                @enderror
                             </div>
 
                             <button type="submit"

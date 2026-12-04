@@ -46,6 +46,12 @@
                     <label for="nama" class="text-sm font-medium text-foreground">Nama Lengkap</label>
                     <input type="text" id="nama" name="nama" class="flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-background border-border" value="{{ old('nama', $dataUser->nama) }}" required>
                 </div>
+                @if ($dataUser->role == 'admin')
+                <div class="space-y-2">
+                    <label for="no_hp" class="text-sm font-medium text-foreground">No WhatsApp</label>
+                    <input type="tel" id="no_hp" name="no_hp" class="flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-background border-border" value="{{ old('no_hp', $dataUser->no_hp) }}" placeholder="Contoh: 081234567890" required>
+                </div>
+                @else
                 <div class="grid sm:grid-cols-2 gap-4">
                     <div class="space-y-2">
                         <label class="text-sm font-medium text-foreground">NIM (tidak bisa diubah)</label>
@@ -79,6 +85,7 @@
                         @endif
                     </select>
                 </div>
+                @endif
 
                 @if ($dataUser->role != 'admin')
                     <label class="flex items-start gap-3 rounded-md border border-border p-4">
@@ -97,7 +104,8 @@
             </form>
         </div>
 
-        {{-- 2. Ganti password --}}
+        {{-- 2. Ganti password (tidak untuk admin) --}}
+        @if ($dataUser->role != 'admin')
         <div class="rounded-xl border bg-card text-card-foreground shadow p-6 mb-6">
             <h2 class="text-xl font-semibold text-foreground mb-4">Ganti Password</h2>
             <form action="{{ route('profil.password') }}" method="POST" class="space-y-4">
@@ -120,6 +128,7 @@
                 <button type="submit" class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors shadow h-9 rounded-md px-4 bg-primary text-primary-foreground hover:bg-primary/90">Ganti Password</button>
             </form>
         </div>
+        @endif
 
         @if ($dataUser->role != 'admin')
             {{-- 3. Ganti role --}}

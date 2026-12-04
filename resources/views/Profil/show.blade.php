@@ -35,7 +35,11 @@
                             @endif
                         @endif
                     </div>
-                    <div class="text-muted-foreground pt-2">NIM {{ $dataUser->nim }} &bull; {{ $dataUser->prodi }}</div>
+                    @if ($dataUser->role == 'admin')
+                        <div class="text-muted-foreground pt-2">Administrator MarketPCR</div>
+                    @else
+                        <div class="text-muted-foreground pt-2">NIM {{ $dataUser->nim }} &bull; {{ $dataUser->prodi }}</div>
+                    @endif
                     <div class="text-muted-foreground">WhatsApp: {{ $dataUser->no_hp ?? '-' }}</div>
                     <div class="text-muted-foreground">Bergabung {{ $dataUser->created_at->format('d M Y') }}</div>
                 </div>

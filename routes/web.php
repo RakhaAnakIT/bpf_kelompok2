@@ -31,7 +31,8 @@ Route::middleware('guest')->group(function () {
 
     // Masuk khusus admin
     Route::get('admin/masuk', [AuthController::class, 'showLoginAdmin'])->name('admin.login');
-    Route::post('admin/masuk', [AuthController::class, 'loginAdmin'])->name('admin.login.store');
+    // Dibatasi 5 percobaan per menit supaya password admin tidak bisa ditebak terus-menerus
+    Route::post('admin/masuk', [AuthController::class, 'loginAdmin'])->middleware('throttle:5,1')->name('admin.login.store');
 });
 
 // Keluar (hanya untuk yang sudah login)

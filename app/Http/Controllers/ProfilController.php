@@ -47,23 +47,30 @@ class ProfilController extends Controller
      */
     public function update(Request $request)
     {
+        $admin = Auth::user()->role == 'admin';
+
         $request->validate([
             'nama'        => 'required|max:255',
-            'prodi'       => 'required',
+            // Admin tidak punya prodi
+            'prodi'       => $admin ? 'nullable' : 'required',
             'no_hp'       => ['required', 'regex:/^[0-9+\-\s]{9,20}$/'],
             'foto_profil' => 'nullable|image|max:2048',
         ], [
-            'no_hp.regex'       => 'No WhatsApp hanya boleh berisi angka (9-20 digit).',
-            'foto_profil.image' => 'Foto profil harus berupa gambar.',
-            'foto_profil.max'   => 'Ukuran foto profil maksimal 2 MB.',
+            'no_hp.regex'        => 'No WhatsApp hanya boleh berisi angka (9-20 digit).',
+            'foto_profil.image'  => 'Foto profil harus berupa gambar.',
+            'foto_profil.max'    => 'Ukuran foto profil maksimal 2 MB.',
         ]);
 
         $user = User::findOrFail(Auth::id());
 
         $user->nama          = $request->nama;
-        $user->prodi         = $request->prodi;
         $user->no_hp         = $this->rapikanNoHp($request->no_hp);
-        $user->profil_publik = $request->has('profil_publik');
+
+        // Admin hanya bisa mengubah nama, No WhatsApp, dan foto profil
+        if (!$admin) {
+            $user->prodi         = $request->prodi;
+            $user->profil_publik = $request->has('profil_publik');
+        }
 
         // Hapus foto lama kalau diminta, atau kalau diganti foto baru
         if ($request->has('hapus_foto') || $request->hasFile('foto_profil')) {
@@ -95,6 +102,10 @@ class ProfilController extends Controller
         ]);
 
         $user = User::findOrFail(Auth::id());
+
+        if ($user->role == 'admin') {
+            return back()->with('error', 'Password admin tidak bisa diganti dari halaman profil.');
+        }
 
         if (!Hash::check($request->password_lama, $user->password)) {
             return back()->with('error', 'Password lama salah.');
