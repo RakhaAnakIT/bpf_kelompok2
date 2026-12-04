@@ -273,12 +273,14 @@
                 </div>
 
                 {{-- Layanan Customer --}}
+                @if (!request()->routeIs('kontak'))
                 <div class="md:justify-self-end">
                     <h4 class="text-sm font-semibold text-foreground mb-4 uppercase tracking-wider">Layanan Customer</h4>
                     <ul class="space-y-3">
                         <li><a href="{{ route('kontak') }}" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Kontak Kami</a></li>
                     </ul>
                 </div>
+                @endif
             </div>
 
             <div class="py-6 border-t border-border text-sm text-muted-foreground">
