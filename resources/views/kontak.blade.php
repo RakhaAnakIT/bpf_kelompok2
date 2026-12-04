@@ -1,111 +1,97 @@
 @extends('layouts.app')
 
-@section('title', 'Kontak Kami - Marketplace Mahasiswa PCR')
+@section('title', 'Kontak Kami - MARKETPCR')
 
+@section('content')
 @php
-    $daftarAdmin = [
-        ['nama' => 'Admin 1', 'no_hp' => '08xx-xxxx-xxxx', 'email' => 'admin1@contoh.com', 'jam_kerja' => 'Senin - Jumat, 08.00 - 16.00 WIB'],
-        ['nama' => 'Admin 2', 'no_hp' => '08xx-xxxx-xxxx', 'email' => 'admin2@contoh.com', 'jam_kerja' => 'Senin - Jumat, 08.00 - 16.00 WIB'],
-        ['nama' => 'Admin 3', 'no_hp' => '08xx-xxxx-xxxx', 'email' => 'admin3@contoh.com', 'jam_kerja' => 'Senin - Jumat, 08.00 - 16.00 WIB'],
+    $kontakAdmins = [
+        [
+            'inisial'   => 'DN',
+            'nama'      => 'Daniel',
+            'peran'     => 'Admin 1',
+            'no_hp'     => '0812-7483-9102',
+            'email'     => 'daniel25ti@mahasiswa.policaltex.id',
+            'jam_kerja' => 'Senin - Jumat, 08.00 - 16.00 WIB',
+        ],
+        [
+            'inisial'   => 'DM',
+            'nama'      => 'Dimas',
+            'peran'     => 'Admin 2',
+            'no_hp'     => '0852-6391-4820',
+            'email'     => 'dimas25ti@mahasiswa.policaltex.id',
+            'jam_kerja' => 'Senin - Jumat, 08.00 - 16.00 WIB',
+        ],
+        [
+            'inisial'   => 'RK',
+            'nama'      => 'Rakha',
+            'peran'     => 'Admin 3',
+            'no_hp'     => '0821-8504-7269',
+            'email'     => 'rakha25ti@mahasiswa.policaltex.id',
+            'jam_kerja' => 'Senin - Jumat, 08.00 - 16.00 WIB',
+        ],
     ];
 @endphp
 
-@section('content')
-    <div class="bg-background">
-        
-        <section class="py-16 lg:py-24 bg-gradient-to-br from-primary/5 to-accent/5">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto">
-                    <h1 class="text-4xl lg:text-6xl font-bold text-foreground mb-6">
-                        Kontak <span class="text-primary">Kami</span>
-                    </h1>
-                    <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
-                        Ada kendala atau pertanyaan seputar MARKETPCR? Hubungi salah satu admin kami di bawah ini.
-                    </p>
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        @foreach ($kontakAdmins as $admin)
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-md hover:shadow-lg transition-shadow p-8">
+                {{-- Header Profil Admin --}}
+                <div class="flex items-center gap-4 pb-6 border-b border-gray-100">
+                    <div class="w-14 h-14 rounded-full bg-amber-100 text-amber-800 font-bold text-lg flex items-center justify-center shrink-0">
+                        {{ $admin['inisial'] }}
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-bold text-gray-900">{{ $admin['nama'] }}</h2>
+                        <span class="inline-block mt-1 px-3 py-0.5 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">
+                            {{ $admin['peran'] }}
+                        </span>
+                    </div>
                 </div>
-            </div>
-        </section>
 
-        
-        <section class="py-16 lg:py-24">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="kontak-grid">
-                    @foreach ($daftarAdmin as $admin)
-                        @php
-                            // Inisial dari nama, contoh: "Admin 1" -> "A1", "Rakha Filza" -> "RF"
-                            $inisial = collect(explode(' ', trim($admin['nama'])))
-                                ->filter()
-                                ->take(2)
-                                ->map(fn($kata) => mb_strtoupper(mb_substr($kata, 0, 1)))
-                                ->implode('');
-                        @endphp
-                        <div class="bubble-admin">
-                            
-                            <div class="flex items-center gap-4">
-                                <div class="bubble-inisial">{{ $inisial }}</div>
-                                <div class="min-w-0">
-                                    <h3 class="text-lg font-semibold text-foreground">{{ $admin['nama'] }}</h3>
-                                    <span class="bubble-label">Admin {{ $loop->iteration }}</span>
-                                </div>
-                            </div>
-
-                            <div class="bubble-garis"></div>
-
-                            
-                            <div class="space-y-4">
-                                <div class="flex items-start gap-3">
-                                    <div class="p-2 bg-primary/10 rounded-lg">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round" class="lucide lucide-phone h-5 w-5 text-primary"
-                                            aria-hidden="true">
-                                            <path
-                                                d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384">
-                                            </path>
-                                        </svg>
-                                    </div>
-                                    <div class="min-w-0">
-                                        <div class="text-xs text-muted-foreground">No. HP</div>
-                                        <div class="text-sm font-medium text-foreground bubble-teks">{{ $admin['no_hp'] }}</div>
-                                    </div>
-                                </div>
-
-                                <div class="flex items-start gap-3">
-                                    <div class="p-2 bg-primary/10 rounded-lg">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round" class="lucide lucide-mail h-5 w-5 text-primary"
-                                            aria-hidden="true">
-                                            <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path>
-                                            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                                        </svg>
-                                    </div>
-                                    <div class="min-w-0">
-                                        <div class="text-xs text-muted-foreground">Email</div>
-                                        <div class="text-sm font-medium text-foreground bubble-teks">{{ $admin['email'] }}</div>
-                                    </div>
-                                </div>
-
-                                <div class="flex items-start gap-3">
-                                    <div class="p-2 bg-primary/10 rounded-lg">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round" class="lucide lucide-clock h-5 w-5 text-primary"
-                                            aria-hidden="true">
-                                            <circle cx="12" cy="12" r="10"></circle>
-                                            <polyline points="12 6 12 12 16 14"></polyline>
-                                        </svg>
-                                    </div>
-                                    <div class="min-w-0">
-                                        <div class="text-xs text-muted-foreground">Jam Kerja</div>
-                                        <div class="text-sm font-medium text-foreground bubble-teks">{{ $admin['jam_kerja'] }}</div>
-                                    </div>
-                                </div>
-                            </div>
+                {{-- Detail Informasi Kontak --}}
+                <div class="mt-6 space-y-5">
+                    {{-- No. HP --}}
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-amber-50 text-amber-500 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
                         </div>
-                    @endforeach
+                        <div>
+                            <p class="text-xs text-gray-400">No. HP</p>
+                            <p class="text-sm font-semibold text-gray-800">{{ $admin['no_hp'] }}</p>
+                        </div>
+                    </div>
+
+                    {{-- Email --}}
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-amber-50 text-amber-500 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-xs text-gray-400">Email</p>
+                            <p class="text-sm font-semibold text-gray-800 break-all">{{ $admin['email'] }}</p>
+                        </div>
+                    </div>
+
+                    {{-- Jam Kerja --}}
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-amber-50 text-amber-500 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400">Jam Kerja</p>
+                            <p class="text-sm font-semibold text-gray-800">{{ $admin['jam_kerja'] }}</p>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </section>
+        @endforeach
     </div>
+</div>
 @endsection
