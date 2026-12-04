@@ -10,7 +10,8 @@
             'nama'      => 'Daniel',
             'peran'     => 'Admin 1',
             'no_hp'     => '0812-7483-9102',
-            'email'     => 'daniel25ti@mahasiswa.policaltex.id',
+            'wa_link'   => '6281274839102',
+            'email'     => 'daniel25ti@mahasiswa.pcr.ac.id',
             'jam_kerja' => 'Senin - Jumat, 08.00 - 16.00 WIB',
         ],
         [
@@ -18,7 +19,8 @@
             'nama'      => 'Dimas',
             'peran'     => 'Admin 2',
             'no_hp'     => '0852-6391-4820',
-            'email'     => 'dimas25ti@mahasiswa.policaltex.id',
+            'wa_link'   => '6285263914820',
+            'email'     => 'dimas25ti@mahasiswa.pcr.ac.id',
             'jam_kerja' => 'Senin - Jumat, 08.00 - 16.00 WIB',
         ],
         [
@@ -26,13 +28,19 @@
             'nama'      => 'Rakha',
             'peran'     => 'Admin 3',
             'no_hp'     => '0821-8504-7269',
-            'email'     => 'rakha25ti@mahasiswa.policaltex.id',
+            'wa_link'   => '6282185047269',
+            'email'     => 'rakha25ti@mahasiswa.pcr.ac.id',
             'jam_kerja' => 'Senin - Jumat, 08.00 - 16.00 WIB',
         ],
     ];
 @endphp
 
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="text-center mb-10">
+        <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">Hubungi Tim Admin</h1>
+        <p class="mt-2 text-sm text-gray-500">Klik nomor HP untuk terhubung ke WhatsApp atau klik email untuk mengirim pesan langsung.</p>
+    </div>
+
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         @foreach ($kontakAdmins as $admin)
             <div class="bg-white rounded-2xl border border-gray-100 shadow-md hover:shadow-lg transition-shadow p-8">
@@ -51,7 +59,7 @@
 
                 {{-- Detail Informasi Kontak --}}
                 <div class="mt-6 space-y-5">
-                    {{-- No. HP --}}
+                    {{-- No. HP (Link WhatsApp) --}}
                     <div class="flex items-center gap-4">
                         <div class="w-10 h-10 rounded-full bg-amber-50 text-amber-500 flex items-center justify-center shrink-0">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -59,12 +67,17 @@
                             </svg>
                         </div>
                         <div>
-                            <p class="text-xs text-gray-400">No. HP</p>
-                            <p class="text-sm font-semibold text-gray-800">{{ $admin['no_hp'] }}</p>
+                            <p class="text-xs text-gray-400">No. HP / WhatsApp</p>
+                            <a href="https://wa.me/{{ $admin['wa_link'] }}?text=Halo%20{{ urlencode($admin['nama']) }}%2C%20saya%20butuh%20bantuan%20terkait%20MARKETPCR"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="text-sm font-semibold text-gray-800 hover:text-amber-600 transition-colors">
+                                {{ $admin['no_hp'] }}
+                            </a>
                         </div>
                     </div>
 
-                    {{-- Email --}}
+                    {{-- Email (Link Mailto) --}}
                     <div class="flex items-center gap-4">
                         <div class="w-10 h-10 rounded-full bg-amber-50 text-amber-500 flex items-center justify-center shrink-0">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -73,7 +86,10 @@
                         </div>
                         <div class="min-w-0">
                             <p class="text-xs text-gray-400">Email</p>
-                            <p class="text-sm font-semibold text-gray-800 break-all">{{ $admin['email'] }}</p>
+                            <a href="mailto:{{ $admin['email'] }}?subject=Bantuan%20MARKETPCR"
+                               class="text-sm font-semibold text-gray-800 hover:text-amber-600 transition-colors break-all">
+                                {{ $admin['email'] }}
+                            </a>
                         </div>
                     </div>
 
