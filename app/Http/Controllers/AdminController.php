@@ -186,6 +186,22 @@ class AdminController extends Controller
     {
         $barang = PenjualPembeli::findOrFail($id);
 
+        // Foto baru (opsional): masing-masing harus gambar dan maks. 2 MB, total maksimal 6
+        $request->validate([
+            'gambar'   => 'nullable|array',
+            'gambar.*' => 'image|max:2048',
+        ], [
+            'gambar.*.image' => 'File foto harus berupa gambar (JPG, PNG, dll).',
+            'gambar.*.max'   => 'Ukuran setiap foto maksimal 2 MB.',
+        ]);
+
+        $jumlahFotoBaru = count($request->file('gambar', []));
+        $jumlahFotoLama = $barang->gambarBarang()->count();
+
+        if ($jumlahFotoLama + $jumlahFotoBaru > PenjualPembeli::MAKS_FOTO) {
+            return back()->withInput()->with('error', 'Maksimal ' . PenjualPembeli::MAKS_FOTO . ' foto per barang. Sekarang sudah ada ' . $jumlahFotoLama . ' foto.');
+        }
+
         $barang->nama_barang     = $request->nama_barang;
         $barang->kategori_barang = $request->kategori_barang;
         $barang->harga           = $request->harga;
@@ -193,14 +209,11 @@ class AdminController extends Controller
         $barang->lokasi          = $request->lokasi;
         $barang->deskripsi       = $request->deskripsi;
 
-        if ($request->hasFile('gambar')) {
-            if ($barang->gambar) {
-                Storage::disk('public')->delete($barang->gambar);
-            }
-            $barang->gambar = $request->file('gambar')->store('barang', 'public');
-        }
-
         $barang->save();
+
+        if ($jumlahFotoBaru > 0) {
+            $barang->tambahFoto($request->file('gambar'));
+        }
 
         Notifikasi::kirim($barang->user_id, 'Barang diubah admin', 'Admin mengubah data barang "' . $barang->nama_barang . '".');
 
@@ -227,9 +240,7 @@ class AdminController extends Controller
 
         Notifikasi::kirim($barang->user_id, 'Barang dihapus admin', 'Barang "' . $barang->nama_barang . '" dihapus admin. Alasan: ' . $request->alasan);
 
-        if ($barang->gambar) {
-            Storage::disk('public')->delete($barang->gambar);
-        }
+        $barang->hapusSemuaFoto();
         $barang->delete();
 
         return back()->with('success', 'Barang dihapus.');

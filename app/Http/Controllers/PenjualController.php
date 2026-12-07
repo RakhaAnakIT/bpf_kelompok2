@@ -39,6 +39,17 @@ class PenjualController extends Controller
      */
     public function store(Request $request)
     {
+        // Foto: minimal 1, maksimal 6, masing-masing harus gambar dan maks. 2 MB
+        $request->validate([
+            'gambar'   => 'required|array|max:' . PenjualPembeli::MAKS_FOTO,
+            'gambar.*' => 'image|max:2048',
+        ], [
+            'gambar.required'  => 'Minimal 1 foto barang wajib diunggah.',
+            'gambar.max'       => 'Maksimal ' . PenjualPembeli::MAKS_FOTO . ' foto per barang.',
+            'gambar.*.image'   => 'File foto harus berupa gambar (JPG, PNG, dll).',
+            'gambar.*.max'     => 'Ukuran setiap foto maksimal 2 MB.',
+        ]);
+
         $data['user_id'] = Auth::id();
         $data['nama_barang'] = $request->nama_barang;
         $data['kategori_barang'] = $request->kategori_barang;
@@ -47,11 +58,8 @@ class PenjualController extends Controller
         $data['lokasi'] = $request->lokasi;
         $data['deskripsi'] = $request->deskripsi;
 
-        if ($request->hasFile('gambar')) {
-            $data['gambar'] = $request->file('gambar')->store('barang', 'public');
-        }
-
-        PenjualPembeli::create($data);
+        $barang = PenjualPembeli::create($data);
+        $barang->tambahFoto($request->file('gambar'));
 
         return redirect()->route('penjual.index')->with('success', 'Barang berhasil diunggah!');
     }
@@ -93,6 +101,27 @@ class PenjualController extends Controller
             return redirect()->route('penjual.show', $id)->with('error', 'Barang sedang dipesan, tidak bisa diubah atau dihapus sampai pesanan selesai atau dibatalkan.');
         }
 
+        // Foto baru (opsional): masing-masing harus gambar dan maks. 2 MB
+        $request->validate([
+            'gambar'   => 'nullable|array',
+            'gambar.*' => 'image|max:2048',
+        ], [
+            'gambar.required'  => 'Minimal 1 foto barang wajib diunggah.',
+            'gambar.max'       => 'Maksimal ' . PenjualPembeli::MAKS_FOTO . ' foto per barang.',
+            'gambar.*.image'   => 'File foto harus berupa gambar (JPG, PNG, dll).',
+            'gambar.*.max'     => 'Ukuran setiap foto maksimal 2 MB.',
+        ]);
+
+        $jumlahFotoBaru = count($request->file('gambar', []));
+        $jumlahFotoLama = $barang->gambarBarang()->count();
+
+        if ($jumlahFotoLama + $jumlahFotoBaru > PenjualPembeli::MAKS_FOTO) {
+            return back()->withInput()->with('error', 'Maksimal ' . PenjualPembeli::MAKS_FOTO . ' foto per barang. Sekarang sudah ada ' . $jumlahFotoLama . ' foto.');
+        }
+        if ($jumlahFotoLama + $jumlahFotoBaru == 0) {
+            return back()->withInput()->with('error', 'Minimal 1 foto barang wajib ada.');
+        }
+
         $barang->nama_barang = $request->nama_barang;
         $barang->kategori_barang = $request->kategori_barang;
         $barang->harga = $request->harga;
@@ -100,14 +129,11 @@ class PenjualController extends Controller
         $barang->lokasi = $request->lokasi;
         $barang->deskripsi = $request->deskripsi;
 
-        if ($request->hasFile('gambar')) {
-            if ($barang->gambar) {
-                Storage::disk('public')->delete($barang->gambar);
-            }
-            $barang->gambar = $request->file('gambar')->store('barang', 'public');
-        }
-
         $barang->save();
+
+        if ($jumlahFotoBaru > 0) {
+            $barang->tambahFoto($request->file('gambar'));
+        }
         return redirect()->route('penjual.show', $barang->pembeli_penjual_id)->with('success', 'Perubahan Data Berhasil!');
     }
 
@@ -126,9 +152,8 @@ class PenjualController extends Controller
             return redirect()->route('penjual.show', $id)->with('error', 'Barang ini sudah terjual dan tercatat di riwayat transaksi, jadi tidak bisa dihapus.');
         }
 
-        if ($barang->gambar) {
-            Storage::disk('public')->delete($barang->gambar);
-        }
+        // Hapus semua file foto barang
+        $barang->hapusSemuaFoto();
 
         $barang->delete();
         return redirect()->route('penjual.index')->with('success', 'Data berhasil dihapus');

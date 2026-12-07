@@ -31,12 +31,7 @@
 
             <div class="space-y-4">
                 <div class="w-full max-w-[500px] mx-auto flex flex-col items-center px-4">
-                    <div class="rounded-xl shadow-lg overflow-hidden mb-4 w-full">
-                        <img alt="{{ $dataBarang->nama_barang }}" width="600" height="600"
-                            class="rounded-xl object-cover w-full h-auto max-h-[500px]"
-                            src="{{ $dataBarang->gambar ? asset('storage/' . $dataBarang->gambar) : asset('assets/img/NoImage.jpg') }}"
-                            onerror="this.onerror=null;this.src='{{ asset('assets/img/NoImage.jpg') }}'" />
-                    </div>
+                    @include('partials.galeri-barang', ['barang' => $dataBarang])
                 </div>
             </div>
 

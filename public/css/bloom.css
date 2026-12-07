@@ -2881,3 +2881,236 @@
 .group.overflow-hidden.bg-card.border-border > .p-4 > :last-child {
   margin-top: auto;
 }
+
+/* ===== Tambahan: Upload banyak foto barang (Jual Barang & Edit Barang) ===== */
+.foto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 12px;
+}
+.foto-kotak,
+.foto-tambah {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+.foto-kotak {
+  border: 1px solid #e5e7eb;
+  background-color: #f3f4f6;
+}
+.foto-kotak img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.foto-kotak.utama {
+  border: 2px solid #f59e0b;
+}
+.foto-label-utama,
+.foto-label-baru {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 1px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.foto-label-utama {
+  display: none;
+  background-color: #f59e0b;
+  color: #fff;
+}
+.foto-kotak.utama .foto-label-utama {
+  display: inline-block;
+}
+.foto-label-baru {
+  left: auto;
+  right: 6px;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #374151;
+}
+/* Tombol X kecil di pojok kanan atas foto */
+.foto-hapus {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 9999px;
+  background-color: rgba(17, 24, 39, 0.75);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.foto-hapus:hover {
+  background-color: #dc2626;
+}
+.foto-hapus:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+.foto-tambah {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 2px dashed #d1d5db;
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+}
+.foto-tambah:hover {
+  border-color: #f59e0b;
+  color: #b45309;
+  background-color: #fffbeb;
+}
+.foto-tambah input {
+  display: none;
+}
+.foto-tambah-ikon {
+  font-size: 28px;
+  line-height: 1;
+}
+.foto-tambah-sisa {
+  font-size: 11px;
+  color: #9ca3af;
+}
+.foto-input-tersembunyi {
+  display: none;
+}
+.foto-pesan {
+  min-height: 1em;
+  font-size: 13px;
+  color: #dc2626;
+}
+
+/* ===== Tambahan: Galeri foto (slide) di halaman Detail Barang ===== */
+.galeri {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+.galeri-bingkai {
+  position: relative;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  background-color: #f3f4f6;
+}
+.galeri-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.galeri-track::-webkit-scrollbar {
+  display: none;
+}
+.galeri-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  aspect-ratio: 1 / 1;
+}
+.galeri-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.galeri-panah {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #111827;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+.galeri-panah:hover {
+  background-color: #fff;
+}
+.galeri-kiri {
+  left: 10px;
+}
+.galeri-kanan {
+  right: 10px;
+}
+.galeri-hitung {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  background-color: rgba(17, 24, 39, 0.7);
+  color: #fff;
+  font-size: 12px;
+}
+.galeri-titik {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+.galeri-titik button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 9999px;
+  background-color: #d1d5db;
+  cursor: pointer;
+}
+.galeri-titik button.aktif {
+  width: 20px;
+  background-color: #f59e0b;
+}
+.galeri-thumb {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.galeri-thumb button {
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: none;
+  opacity: 0.6;
+  cursor: pointer;
+}
+.galeri-thumb button.aktif {
+  border-color: #f59e0b;
+  opacity: 1;
+}
+.galeri-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* HP: panah disembunyikan, cukup digeser dengan jari */
+@media (max-width: 639px) {
+  .galeri-panah {
+    display: none;
+  }
+}

@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\PenjualPembeli;
 use App\Models\Pesanan;
+use App\Models\GambarBarang;
+use App\Models\Notifikasi;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
@@ -75,6 +77,17 @@ class PenjualPembeliController extends Controller
      */
     public function store(Request $request)
     {
+        // Foto: minimal 1, maksimal 6, masing-masing harus gambar dan maks. 2 MB
+        $request->validate([
+            'gambar'   => 'required|array|max:' . PenjualPembeli::MAKS_FOTO,
+            'gambar.*' => 'image|max:2048',
+        ], [
+            'gambar.required'  => 'Minimal 1 foto barang wajib diunggah.',
+            'gambar.max'       => 'Maksimal ' . PenjualPembeli::MAKS_FOTO . ' foto per barang.',
+            'gambar.*.image'   => 'File foto harus berupa gambar (JPG, PNG, dll).',
+            'gambar.*.max'     => 'Ukuran setiap foto maksimal 2 MB.',
+        ]);
+
         $data['user_id'] = Auth::id();
         $data['nama_barang'] = $request->nama_barang;
         $data['kategori_barang'] = $request->kategori_barang;
@@ -83,11 +96,8 @@ class PenjualPembeliController extends Controller
         $data['lokasi'] = $request->lokasi;
         $data['deskripsi'] = $request->deskripsi;
 
-        if ($request->hasFile('gambar')) {
-            $data['gambar'] = $request->file('gambar')->store('barang', 'public');
-        }
-
-        PenjualPembeli::create($data);
+        $barang = PenjualPembeli::create($data);
+        $barang->tambahFoto($request->file('gambar'));
 
         return redirect()->route('penjualpembeli.barangsaya')->with('success', 'Barang berhasil diunggah!');
     }
@@ -136,6 +146,27 @@ class PenjualPembeliController extends Controller
             return redirect()->route('penjualpembeli.show', $id)->with('error', 'Barang sedang dipesan, tidak bisa diubah atau dihapus sampai pesanan selesai atau dibatalkan.');
         }
 
+        // Foto baru (opsional): masing-masing harus gambar dan maks. 2 MB
+        $request->validate([
+            'gambar'   => 'nullable|array',
+            'gambar.*' => 'image|max:2048',
+        ], [
+            'gambar.required'  => 'Minimal 1 foto barang wajib diunggah.',
+            'gambar.max'       => 'Maksimal ' . PenjualPembeli::MAKS_FOTO . ' foto per barang.',
+            'gambar.*.image'   => 'File foto harus berupa gambar (JPG, PNG, dll).',
+            'gambar.*.max'     => 'Ukuran setiap foto maksimal 2 MB.',
+        ]);
+
+        $jumlahFotoBaru = count($request->file('gambar', []));
+        $jumlahFotoLama = $barang->gambarBarang()->count();
+
+        if ($jumlahFotoLama + $jumlahFotoBaru > PenjualPembeli::MAKS_FOTO) {
+            return back()->withInput()->with('error', 'Maksimal ' . PenjualPembeli::MAKS_FOTO . ' foto per barang. Sekarang sudah ada ' . $jumlahFotoLama . ' foto.');
+        }
+        if ($jumlahFotoLama + $jumlahFotoBaru == 0) {
+            return back()->withInput()->with('error', 'Minimal 1 foto barang wajib ada.');
+        }
+
         $barang->nama_barang = $request->nama_barang;
         $barang->kategori_barang = $request->kategori_barang;
         $barang->harga = $request->harga;
@@ -143,14 +174,11 @@ class PenjualPembeliController extends Controller
         $barang->lokasi = $request->lokasi;
         $barang->deskripsi = $request->deskripsi;
 
-        if ($request->hasFile('gambar')) {
-            if ($barang->gambar) {
-                Storage::disk('public')->delete($barang->gambar);
-            }
-            $barang->gambar = $request->file('gambar')->store('barang', 'public');
-        }
-
         $barang->save();
+
+        if ($jumlahFotoBaru > 0) {
+            $barang->tambahFoto($request->file('gambar'));
+        }
         return redirect()->route('penjualpembeli.show', $barang->pembeli_penjual_id)->with('success', 'Perubahan Data Berhasil!');
     }
 
@@ -169,11 +197,45 @@ class PenjualPembeliController extends Controller
             return redirect()->route('penjualpembeli.show', $id)->with('error', 'Barang ini sudah terjual dan tercatat di riwayat transaksi, jadi tidak bisa dihapus.');
         }
 
-        if ($barang->gambar) {
-            Storage::disk('public')->delete($barang->gambar);
-        }
+        // Hapus semua file foto barang
+        $barang->hapusSemuaFoto();
 
         $barang->delete();
         return redirect()->route('penjualpembeli.barangsaya')->with('success', 'Data berhasil dihapus');
+    }
+
+    /**
+     * Hapus 1 foto barang (tombol X di halaman Edit Barang).
+     * Dipakai oleh Penjual, Penjual & Pembeli (pemilik barang), dan Admin. Dipanggil lewat JavaScript (tanpa reload).
+     */
+    public function hapusFoto(string $id)
+    {
+        $foto = GambarBarang::findOrFail($id);
+        $barang = $foto->barang;
+        $admin = Auth::user()->role == 'admin';
+
+        // Hanya pemilik barang atau admin
+        if (!$admin && $barang->user_id != Auth::id()) {
+            abort(404);
+        }
+
+        if (!$admin && $barang->status == 'dipesan') {
+            return response()->json(['pesan' => 'Barang sedang dipesan, fotonya tidak bisa diubah.'], 422);
+        }
+
+        // Minimal 1 foto harus tetap ada
+        if ($barang->gambarBarang()->count() <= 1) {
+            return response()->json(['pesan' => 'Minimal 1 foto. Tambahkan foto baru dulu sebelum menghapus foto ini.'], 422);
+        }
+
+        Storage::disk('public')->delete($foto->gambar);
+        $foto->delete();
+        $barang->perbaruiFotoUtama();
+
+        if ($admin && $barang->user_id != Auth::id()) {
+            Notifikasi::kirim($barang->user_id, 'Foto barang dihapus admin', 'Admin menghapus salah satu foto barang "' . $barang->nama_barang . '".');
+        }
+
+        return response()->json(['pesan' => 'Foto dihapus.', 'sisa' => $barang->gambarBarang()->count()]);
     }
 }

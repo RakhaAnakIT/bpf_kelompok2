@@ -20,6 +20,12 @@
                             method="POST" enctype="multipart/form-data" class="space-y-6">
                             @csrf
                             @method('PUT')
+                            @if (session('error'))
+                                <div class="rounded-md px-4 py-3 text-sm kotak-error">{{ session('error') }}</div>
+                            @endif
+                            @if ($errors->any())
+                                <div class="rounded-md px-4 py-3 text-sm kotak-error">{{ $errors->first() }}</div>
+                            @endif
 
                             <div class="space-y-2">
                                 <label for="nama_barang" class="text-sm font-medium text-foreground">Nama Barang</label>
@@ -88,16 +94,7 @@
                                     >{{ old('deskripsi', $dataPenjualPembeli->deskripsi) }}</textarea>
                             </div>
 
-                            <div class="space-y-2">
-                                <label for="gambar" class="text-sm font-medium text-foreground">Foto Barang</label>
-                                @if ($dataPenjualPembeli->gambar)
-                                    <img src="{{ asset('storage/' . $dataPenjualPembeli->gambar) }}" alt="Foto saat ini"
-                                        class="w-24 h-24 object-cover rounded-md border border-border">
-                                @endif
-                                <p class="text-xs text-muted-foreground">Kosongkan jika tidak mau mengganti foto.</p>
-                                <input type="file" id="gambar" name="gambar" accept="image/*"
-                                    class="flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-background border-border">
-                            </div>
+                            @include('partials.foto-barang', ['fotoLama' => $dataPenjualPembeli->gambarBarang])
 
                             <div class="flex gap-2">
                                 <button type="submit"

@@ -76,6 +76,9 @@ Route::middleware('auth')->group(function () {
     Route::post('pesanan/{id}/rating', [PesananController::class, 'rating'])->name('pesanan.rating');
 });
 
+// Hapus 1 foto barang (pemilik barang atau admin, dicek di controller)
+Route::delete('foto-barang/{id}', [PenjualPembeliController::class, 'hapusFoto'])->middleware('auth')->name('fotobarang.hapus');
+
 // Notifikasi (semua yang sudah login)
 Route::middleware('auth')->group(function () {
     Route::get('notifikasi', [NotifikasiController::class, 'index'])->name('notifikasi.index');

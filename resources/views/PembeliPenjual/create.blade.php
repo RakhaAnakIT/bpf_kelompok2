@@ -19,11 +19,18 @@
                         <form action="{{ route('penjualpembeli.store') }}" method="POST" enctype="multipart/form-data"
                             class="space-y-6">
                             @csrf
+                            @if (session('error'))
+                                <div class="rounded-md px-4 py-3 text-sm kotak-error">{{ session('error') }}</div>
+                            @endif
+                            @if ($errors->any())
+                                <div class="rounded-md px-4 py-3 text-sm kotak-error">{{ $errors->first() }}</div>
+                            @endif
 
                             <div class="space-y-2">
                                 <label for="nama_barang" class="text-sm font-medium text-foreground">Nama Barang</label>
                                 <input type="text" id="nama_barang" name="nama_barang"
                                     class="flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-background border-border"
+                                    value="{{ old('nama_barang') }}"
                                     placeholder="Contoh: Laptop Acer Nitro V15 Lite" required>
                             </div>
 
@@ -35,13 +42,13 @@
                                         class="flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-background border-border"
                                         required>
                                         <option value="">-- Pilih Kategori --</option>
-                                        <option value="Buku">Buku</option>
-                                        <option value="Modul">Modul</option>
-                                        <option value="Alat Tulis">Alat Tulis</option>
-                                        <option value="Kalkulator">Kalkulator</option>
-                                        <option value="Perlengkapan Lab">Perlengkapan Lab</option>
-                                        <option value="Perabotan Kos">Perabotan Kos</option>
-                                        <option value="Laptop">Laptop</option>
+                                        <option value="Buku" {{ old('kategori_barang') == 'Buku' ? 'selected' : '' }}>Buku</option>
+                                        <option value="Modul" {{ old('kategori_barang') == 'Modul' ? 'selected' : '' }}>Modul</option>
+                                        <option value="Alat Tulis" {{ old('kategori_barang') == 'Alat Tulis' ? 'selected' : '' }}>Alat Tulis</option>
+                                        <option value="Kalkulator" {{ old('kategori_barang') == 'Kalkulator' ? 'selected' : '' }}>Kalkulator</option>
+                                        <option value="Perlengkapan Lab" {{ old('kategori_barang') == 'Perlengkapan Lab' ? 'selected' : '' }}>Perlengkapan Lab</option>
+                                        <option value="Perabotan Kos" {{ old('kategori_barang') == 'Perabotan Kos' ? 'selected' : '' }}>Perabotan Kos</option>
+                                        <option value="Laptop" {{ old('kategori_barang') == 'Laptop' ? 'selected' : '' }}>Laptop</option>
                                     </select>
                                 </div>
                                 <div class="space-y-2">
@@ -50,9 +57,9 @@
                                         class="flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-background border-border"
                                         required>
                                         <option value="">-- Pilih Kondisi --</option>
-                                        <option value="Baru">Baru</option>
-                                        <option value="Bekas baik">Bekas baik</option>
-                                        <option value="Bekas">Bekas</option>
+                                        <option value="Baru" {{ old('kondisi') == 'Baru' ? 'selected' : '' }}>Baru</option>
+                                        <option value="Bekas baik" {{ old('kondisi') == 'Bekas baik' ? 'selected' : '' }}>Bekas baik</option>
+                                        <option value="Bekas" {{ old('kondisi') == 'Bekas' ? 'selected' : '' }}>Bekas</option>
                                     </select>
                                 </div>
                             </div>
@@ -62,6 +69,7 @@
                                     <label for="harga" class="text-sm font-medium text-foreground">Harga (Rp)</label>
                                     <input type="number" id="harga" name="harga"
                                         class="flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-background border-border"
+                                        value="{{ old('harga') }}"
                                         placeholder="Contoh: 150000" min="0" required>
                                 </div>
                                 <div class="space-y-2">
@@ -69,6 +77,7 @@
                                         Terima</label>
                                     <input type="text" id="lokasi" name="lokasi"
                                         class="flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-background border-border"
+                                        value="{{ old('lokasi') }}"
                                         placeholder="Contoh: Nama Tempat Atau Diinfokan Selanjutnya" required>
                                 </div>
                             </div>
@@ -77,14 +86,10 @@
                                 <label for="deskripsi" class="text-sm font-medium text-foreground">Deskripsi</label>
                                 <textarea id="deskripsi" name="deskripsi" rows="5"
                                     class="flex min-h-[60px] w-full rounded-md border px-3 py-2 text-base shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-background border-border resize-none"
-                                    placeholder="Jelaskan kondisi, kelengkapan, dan alasan menjual..."></textarea>
+                                    placeholder="Jelaskan kondisi, kelengkapan, dan alasan menjual...">{{ old('deskripsi') }}</textarea>
                             </div>
 
-                            <div class="space-y-2">
-                                <label for="gambar" class="text-sm font-medium text-foreground">Foto Barang</label>
-                                <input type="file" id="gambar" name="gambar" accept="image/*"
-                                    class="flex h-9 w-full rounded-md border px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm bg-background border-border">
-                            </div>
+                            @include('partials.foto-barang', ['wajib' => true])
 
                             <div class="flex gap-2">
                                 <button type="submit"

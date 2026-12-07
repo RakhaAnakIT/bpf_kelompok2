@@ -186,9 +186,7 @@ class ProfilController extends Controller
         // Hapus barang yang masih dijual (barang terjual tetap disimpan untuk riwayat)
         $barangTersedia = PenjualPembeli::where('user_id', $user->id)->where('status', 'tersedia')->get();
         foreach ($barangTersedia as $barang) {
-            if ($barang->gambar) {
-                Storage::disk('public')->delete($barang->gambar);
-            }
+            $barang->hapusSemuaFoto();
             $barang->delete();
         }
 
