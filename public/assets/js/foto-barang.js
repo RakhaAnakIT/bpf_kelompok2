@@ -10,7 +10,6 @@
         document.querySelectorAll("[data-galeri]").forEach(siapkanGaleri);
     });
 
-    
     function siapkanUpload(kotak) {
         var maks = parseInt(kotak.dataset.maks, 10) || 6;
         var wajib = kotak.dataset.wajib === "1";
@@ -81,29 +80,50 @@
             isiInputKirim();
         }
 
+        
+        function cekGambar(file) {
+            return new Promise(function (selesai) {
+                var img = new Image();
+                var url = URL.createObjectURL(file);
+                img.onload = function () {
+                    URL.revokeObjectURL(url);
+                    selesai(true);
+                };
+                img.onerror = function () {
+                    URL.revokeObjectURL(url);
+                    selesai(false);
+                };
+                img.src = url;
+            });
+        }
+
         // Pilih foto (bisa beberapa sekaligus, bisa diulang untuk menambah)
         pilih.addEventListener("change", function () {
+            var dipilih = Array.prototype.slice.call(pilih.files);
             var ditolak = [];
-            Array.prototype.forEach.call(pilih.files, function (file) {
-                if (jumlahLama() + fotoBaru.length >= maks) {
-                    ditolak.push("Maksimal " + maks + " foto per barang.");
-                } else if (file.type.indexOf("image/") !== 0) {
-                    ditolak.push('"' + file.name + '" bukan gambar.');
-                } else if (file.size > BATAS_UKURAN) {
-                    ditolak.push('"' + file.name + '" lebih dari 2 MB.');
-                } else {
-                    fotoBaru.push(file);
-                }
-            });
             pilih.value = "";
-            tampilPesan(
-                ditolak
-                    .filter(function (t, i, a) {
-                        return a.indexOf(t) === i;
-                    })
-                    .join(" "),
-            );
-            gambarUlang();
+
+            Promise.all(dipilih.map(cekGambar)).then(function (hasil) {
+                dipilih.forEach(function (file, i) {
+                    if (jumlahLama() + fotoBaru.length >= maks) {
+                        ditolak.push("Maksimal " + maks + " foto per barang.");
+                    } else if (file.type.indexOf("image/") !== 0 || !hasil[i]) {
+                        ditolak.push('"' + file.name + '" bukan gambar.');
+                    } else if (file.size > BATAS_UKURAN) {
+                        ditolak.push('"' + file.name + '" lebih dari 2 MB.');
+                    } else {
+                        fotoBaru.push(file);
+                    }
+                });
+                tampilPesan(
+                    ditolak
+                        .filter(function (t, i, a) {
+                            return a.indexOf(t) === i;
+                        })
+                        .join(" "),
+                );
+                gambarUlang();
+            });
         });
 
         // Hapus foto yang sudah tersimpan (halaman Edit): langsung terhapus tanpa reload
@@ -164,6 +184,7 @@
         gambarUlang();
     }
 
+    // ==================== 2. GALERI / SLIDE ====================
     function siapkanGaleri(galeri) {
         var track = galeri.querySelector("[data-track]");
         var slides = track.children;
@@ -176,6 +197,7 @@
 
         function keSlide(i) {
             i = Math.max(0, Math.min(jumlah - 1, i));
+            tandai(i);
             track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
         }
 
